@@ -42,11 +42,11 @@ function seededRandom() {
    RARITY CONFIG
 ======================= */
 const rarities = [
-    { name: "Common", min: 10, max: 100, weight: 45.98 },
-    { name: "Rare", min: 101, max: 200, weight: 34.48 },
-    { name: "Mythic", min: 201, max: 400, weight: 13.79 },
-    { name: "Legendary", min: 401, max: 500, weight: 4.60 },
-    { name: "God", min: 1000, max: 1000, weight: 1.15 }
+    { name: "Common", vname: "Khởi Xuân", vdes: "🐉 Khởi Xuân: 🌸 Chúc năm mới khởi đầu rực rỡ, vạn sự hanh thông, may mắn gõ cửa mỗi ngày!", min: 10, max: 100, weight: 45.98 },
+    { name: "Rare", vname: "Tấn Tài", vdes: "💰 Tấn Tài: 💎 Tiền vào như nước, công danh rộng mở, tài lộc dâng tràn suốt bốn mùa!", min: 101, max: 200, weight: 34.48 },
+    { name: "Mythic", vname: "Phát Lộc", vdes: "🧧 Phát Lộc: 🌟 Lộc xuân đong đầy, làm đâu thắng đó, phúc khí ngập tràn quanh năm!", min: 201, max: 400, weight: 13.79 },
+    { name: "Legendary", vname: "Phú Quý", vdes: "🏮 Phú Quý: 👑 Gia đạo hưng thịnh, phú quý song toàn, vinh hoa rực rỡ khắp lối đi!", min: 401, max: 500, weight: 4.60 },
+    { name: "God", vname: "Đại Phát", vdes: "🎆 Đại Phát: 🐲 Đại cát đại lợi, phát tài phát lộc, một bước lên mây – cả năm bùng nổ!", min: 1000, max: 1000, weight: 1.15 }
 ];
 
 function rollRarity() {
@@ -150,16 +150,12 @@ openBtn.onclick = () => {
             );
 
             const value = winItem.textContent;
-            const range =
-                rarity.min === rarity.max
-                    ? rarity.min
-                    : `${rarity.min}-${rarity.max}`;
 
             winItem.classList.add("win");
             startFireworks();
 
             logEl.textContent =
-                "🎉 KẾT QUẢ QUAY\n\n" +
+                `🎉 ${rarity.vdes}\n\n` +
                 `Tỉ lệ: ~${rarity.weight}%\n` +
                 `Giá trị: ${value}`;
 
@@ -195,7 +191,7 @@ testBtn.onclick = () => {
                     ? r.min
                     : `${r.min}-${r.max}`;
 
-                return `${r.name} (${range}): ${count} (${(count / 100).toFixed(2)}%)`;
+                return `${r.vname} (${range}): ${count} (${(count / 100).toFixed(2)}%)`;
             })
             .join("\n");
 };
