@@ -1,0 +1,396 @@
+* {
+    font-family: "Asimovian", sans-serif;
+}
+
+body {
+    background: #0e0e10;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-image: url("./assets/pc_background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+h1 {
+    margin: 20px 0;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 10px;
+}
+
+.case-wrapper {
+    position: relative;
+    width: 800px;
+    height: 210px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 2px solid #444;
+    background: #111;
+}
+
+.case-track {
+    display: flex;
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+}
+
+.item {
+    width: 140px;
+    height: 180px;
+    margin: 15px 10px;
+    background: linear-gradient(#c40000, #8b0000);
+    border-radius: 12px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 34px;
+    font-weight: bold;
+    color: gold;
+
+    border: 4px solid transparent;
+    box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.35);
+    font-family: "Ma Shan Zheng", cursive;
+}
+
+/* rarity chỉ để viền + hiệu ứng */
+.Uncommon {
+    border-color: #b0b0b0;
+}
+
+.Common {
+    border-color: #4b69ff;
+}
+
+.Rare {
+    border-color: #8847ff;
+}
+
+.Epic {
+    border-color: #d32ce6;
+}
+
+.Mythic {
+    border-color: #eb4b4b;
+}
+
+.Legendary {
+    border-color: gold;
+    animation: pulse 1.2s infinite alternate;
+}
+
+.God {
+    border-color: #ffb700;
+    animation: godGlow 0.8s infinite alternate, shake 0.15s infinite;
+    box-shadow: 0 0 30px gold;
+}
+
+@keyframes pulse {
+    from {
+        box-shadow: 0 0 5px gold;
+    }
+
+    to {
+        box-shadow: 0 0 20px gold;
+    }
+}
+
+@keyframes godGlow {
+    from {
+        box-shadow: 0 0 10px gold;
+    }
+
+    to {
+        box-shadow: 0 0 40px gold;
+    }
+}
+
+@keyframes shake {
+    0% {
+        transform: translate(0);
+    }
+
+    25% {
+        transform: translate(-1px, 1px);
+    }
+
+    50% {
+        transform: translate(1px, -1px);
+    }
+
+    75% {
+        transform: translate(-1px, -1px);
+    }
+
+    100% {
+        transform: translate(1px, 1px);
+    }
+}
+
+.indicator {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 6px;
+    height: 100%;
+    transform: translateX(-50%);
+    z-index: 10;
+
+    background:
+        linear-gradient(to bottom,
+            rgba(255, 255, 255, 0.8),
+            gold,
+            #ffb700,
+            gold,
+            rgba(255, 255, 255, 0.8));
+
+    box-shadow:
+        0 0 10px gold,
+        0 0 25px rgba(255, 215, 0, 0.8);
+}
+
+.indicator::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 12px solid gold;
+    filter: drop-shadow(0 0 6px gold);
+}
+
+button {
+    margin: 10px;
+    padding: 10px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    background: gold;
+    border: none;
+    border-radius: 6px;
+}
+
+pre {
+    max-width: 95vw;
+    margin: 15px auto;
+    text-align: left;
+    background: #111;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #ffd966;
+    font-family: "Be Vietnam Pro", monospace;
+}
+
+#envelopeScreen {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.envelope {
+    width: min(80vw, 340px);
+    height: min(90vh, 440px);
+    background: linear-gradient(#c40000, #8b0000);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.8s ease, box-shadow 0.8s ease;
+}
+
+.envelope.opening {
+    transform: scale(1.3);
+    box-shadow:
+        0 0 30px gold,
+        0 0 80px rgba(255, 215, 0, 0.9),
+        0 0 150px rgba(255, 215, 0, 0.8);
+}
+
+.open-text {
+    font-size: clamp(48px, 10vw, 64px);
+    font-weight: bold;
+    color: gold;
+    cursor: pointer;
+    animation: wobble 1.5s infinite;
+    user-select: none;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+    transition: transform 0.2s ease;
+}
+
+.open-text:hover {
+    transform: scale(1.15);
+}
+
+@keyframes wobble {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    20% {
+        transform: rotate(-5deg) scale(1.05);
+    }
+
+    40% {
+        transform: rotate(5deg) scale(1.05);
+    }
+
+    60% {
+        transform: rotate(-3deg) scale(1.03);
+    }
+
+    80% {
+        transform: rotate(3deg) scale(1.03);
+    }
+
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+.case-wrapper.vertical {
+    width: 90vw;
+    max-width: 360px;
+    height: 60vh;
+    margin: 20px auto;
+    overflow: hidden;
+    position: relative;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* vạch kết quả */
+.indicator-horizontal {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: gold;
+    z-index: 10;
+    transform: translateY(-50%);
+}
+
+.case-track-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .item {
+        width: 120px;
+        height: 160px;
+        font-size: 30px;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 6px;
+    }
+
+    .stats {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .case-wrapper {
+        width: 95vw;
+        height: 200px;
+        margin: 20px 0;
+    }
+
+    button {
+        font-size: 15px;
+        padding: 10px 20px;
+    }
+
+    body {
+        background-image: url("./assets/background.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+}
+
+/* ======================
+   WIN ANIMATION
+====================== */
+.item.win {
+    animation: winPop 0.6s ease-out forwards;
+    z-index: 5;
+}
+
+@keyframes winPop {
+    0% {
+        transform: scale(1);
+    }
+
+    60% {
+        transform: scale(1.25);
+    }
+
+    100% {
+        transform: scale(1.15);
+    }
+}
+
+.item.Legendary.win {
+    box-shadow: 0 0 40px gold, 0 0 80px rgba(255, 215, 0, 0.8);
+}
+
+.item.God.win {
+    animation:
+        winPop 0.6s ease-out forwards,
+        godShake 0.15s infinite;
+    box-shadow: 0 0 60px gold, 0 0 120px rgba(255, 200, 0, 1);
+}
+
+@keyframes godShake {
+    0% {
+        transform: translate(0) scale(1.15);
+    }
+
+    25% {
+        transform: translate(-2px, 2px) scale(1.15);
+    }
+
+    50% {
+        transform: translate(2px, -2px) scale(1.15);
+    }
+
+    75% {
+        transform: translate(-2px, -2px) scale(1.15);
+    }
+
+    100% {
+        transform: translate(2px, 2px) scale(1.15);
+    }
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quay Lì Xì</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Asimovian&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- MÀN PHONG BAO -->
+    <div id="envelopeScreen">
+        <div class="envelope">
+            <div class="open-text" id="openEnvelope">Khai xuân</div>
+        </div>
+    </div>
+
+    <!-- MÀN QUAY -->
+    <div id="gameScreen" style="display:none;">
+        <h1>🧧 Quay Lì Xì</h1>
+
+        <div class="stats">
+            Seed phiên: <b id="seedText"></b>
+        </div>
+
+        <div class="case-wrapper">
+            <div class="indicator"></div>
+            <div class="case-track" id="caseTrack"></div>
+        </div>
+
+        <button id="openBtn">MỞ</button>
+        <button id="testBtn">TEST 10.000 LẦN</button>
+
+        <pre id="log"></pre>
+
+        <!-- Fireworks canvas -->
+        <canvas id="fireworks"></canvas>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
